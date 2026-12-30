@@ -1,0 +1,67 @@
+blueprint:
+  name: HomeOS · Ресурс майже вичерпано → задача
+  description: >
+    Коли залишок ресурсу падає нижче порога (фільтр, бокова щітка, мішок або контейнер пилососа, фільтр води,
+    картридж принтера), створює задачу замінити його в HomeOS. Задача створюється один раз, коли значення
+    опускається нижче порога; повторно — лише після того, як воно знову підніметься вище (після заміни).
+    Датчик має показувати залишок у відсотках або в годинах (число). Потрібна інтеграція HomeOS і токен із правом
+    «Створювати задачі».
+  domain: automation
+  input:
+    sensors:
+      name: Датчики ресурсу
+      description: Один або кілька числових датчиків залишку ресурсу.
+      selector:
+        entity:
+          domain: sensor
+          multiple: true
+    threshold:
+      name: Поріг
+      description: Створити задачу, коли значення стане нижчим за це число.
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 1000
+          mode: box
+    priority:
+      name: Пріоритет задачі
+      default: medium
+      selector:
+        select:
+          options:
+            - low
+            - medium
+            - high
+            - urgent
+    due_in_days:
+      name: Строк виконання, днів
+      default: 7
+      selector:
+        number:
+          min: 0
+          max: 90
+          mode: box
+
+mode: queued
+max_exceeded: silent
+
+variables:
+  priority: !input priority
+  due_in_days: !input due_in_days
+  threshold: !input threshold
+
+trigger:
+  - platform: numeric_state
+    entity_id: !input sensors
+    below: !input threshold
+
+action:
+  - service: homeos.create_task
+    data:
+      title: "Замінити: {{ trigger.to_state.name }}"
+      description: >-
+        Залишок ресурсу «{{ trigger.to_state.name }}»: {{ trigger.to_state.state }}
+        {{ trigger.to_state.attributes.unit_of_measurement or '' }} (поріг {{ threshold }}).
+      priority: "{{ priority }}"
+      due_date: "{{ (now() + timedelta(days=due_in_days | int(0))).date().isoformat() }}"

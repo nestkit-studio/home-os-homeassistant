@@ -1,0 +1,57 @@
+blueprint:
+  name: HomeOS · Робот-пилосос застряг → задача
+  description: >
+    Коли робот-пилосос переходить у стан помилки (застряг, повний контейнер, заблоковане колесо тощо),
+    створює задачу в HomeOS. Задача створюється один раз на кожну помилку: повторно лише після того,
+    як пилосос вийде зі стану помилки й знову в нього потрапить.
+    Потрібна інтеграція HomeOS і токен із правом «Створювати задачі».
+  domain: automation
+  input:
+    vacuum:
+      name: Робот-пилосос
+      selector:
+        entity:
+          domain: vacuum
+    priority:
+      name: Пріоритет задачі
+      default: medium
+      selector:
+        select:
+          options:
+            - low
+            - medium
+            - high
+            - urgent
+    due_in_days:
+      name: Строк виконання, днів
+      description: Через скільки днів задача має бути виконана; 0 — сьогодні.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 30
+          mode: box
+
+mode: queued
+max_exceeded: silent
+
+variables:
+  vacuum: !input vacuum
+  priority: !input priority
+  due_in_days: !input due_in_days
+
+trigger:
+  - platform: state
+    entity_id: !input vacuum
+    to: error
+
+action:
+  - service: homeos.create_task
+    data:
+      title: >-
+        {{ state_attr(vacuum, 'friendly_name') or 'Робот-пилосос' }}: потрібна допомога
+      description: >-
+        Пилосос повідомив про помилку{% set s = state_attr(vacuum, 'status') %}{% if s %}: {{ s }}{% endif %}.
+        Перевірте, чи не застряг, чи не повний контейнер, і запустіть прибирання знову.
+      priority: "{{ priority }}"
+      due_date: "{{ (now() + timedelta(days=due_in_days | int(0))).date().isoformat() }}"

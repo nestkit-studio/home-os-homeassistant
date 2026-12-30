@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення HomeOS",
+        "description": "Створіть персональний API-токен у HomeOS (Акаунт → Інтеграції) для дому, яким хочете керувати, і вставте його сюди.",
+        "data": {
+          "url": "Адреса API HomeOS",
+          "token": "API-токен"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Оновіть токен",
+        "description": "Токен більше не діє. Вставте новий токен для того самого дому.",
+        "data": {
+          "token": "API-токен"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося звʼязатися з HomeOS. Перевірте адресу й зʼєднання.",
+      "invalid_auth": "Токен недійсний, відкликаний або прострочений.",
+      "wrong_home": "Цей токен належить іншому дому.",
+      "unknown": "Несподівана помилка."
+    },
+    "abort": {
+      "already_configured": "Цей дім уже підключено.",
+      "reauth_successful": "Токен оновлено."
+    }
+  },
+  "selector": {
+    "priority": {
+      "options": {
+        "low": "Низький",
+        "medium": "Середній",
+        "high": "Високий",
+        "urgent": "Терміновий"
+      }
+    },
+    "kind": {
+      "options": {
+        "expense": "Витрата",
+        "income": "Дохід"
+      }
+    }
+  },
+  "services": {
+    "create_task": {
+      "name": "Створити задачу",
+      "description": "Додає задачу в підключений дім HomeOS.",
+      "fields": {
+        "title": {
+          "name": "Назва",
+          "description": "Що потрібно зробити."
+        },
+        "description": {
+          "name": "Опис",
+          "description": "Подробиці."
+        },
+        "due_date": {
+          "name": "Строк",
+          "description": "До якої дати."
+        },
+        "priority": {
+          "name": "Пріоритет",
+          "description": "Пріоритет задачі."
+        },
+        "config_entry_id": {
+          "name": "Дім",
+          "description": "Потрібно лише коли підключено кілька домів."
+        }
+      }
+    },
+    "add_expense": {
+      "name": "Додати витрату чи дохід",
+      "description": "Записує операцію в підключеному домі.",
+      "fields": {
+        "title": {
+          "name": "Назва",
+          "description": "На що гроші."
+        },
+        "amount": {
+          "name": "Сума",
+          "description": "Додатна сума."
+        },
+        "kind": {
+          "name": "Тип",
+          "description": "За замовчуванням — витрата."
+        },
+        "currency": {
+          "name": "Валюта",
+          "description": "Три літери, наприклад UAH."
+        },
+        "date": {
+          "name": "Дата",
+          "description": "За замовчуванням — сьогодні."
+        },
+        "config_entry_id": {
+          "name": "Дім",
+          "description": "Потрібно лише коли підключено кілька домів."
+        }
+      }
+    },
+    "add_shopping_item": {
+      "name": "Додати до списку покупок",
+      "description": "Додає пункт у список покупок.",
+      "fields": {
+        "title": {
+          "name": "Пункт",
+          "description": "Що купити."
+        },
+        "quantity": {
+          "name": "Кількість",
+          "description": "Наприклад «2 л»."
+        },
+        "list_name": {
+          "name": "Назва списку",
+          "description": "Не потрібна, якщо в домі один список."
+        },
+        "list_id": {
+          "name": "ID списку",
+          "description": "Замість назви."
+        },
+        "config_entry_id": {
+          "name": "Дім",
+          "description": "Потрібно лише коли підключено кілька домів."
+        }
+      }
+    },
+    "complete_maintenance": {
+      "name": "Відмітити обслуговування виконаним",
+      "description": "Записує, що обслуговування виконано; наступна дата перераховується.",
+      "fields": {
+        "maintenance_id": {
+          "name": "ID обслуговування",
+          "description": "Видно в атрибутах його кнопки."
+        },
+        "performed_at": {
+          "name": "Дата виконання",
+          "description": "За замовчуванням — сьогодні."
+        },
+        "config_entry_id": {
+          "name": "Дім",
+          "description": "Потрібно лише коли підключено кілька домів."
+        }
+      }
+    }
+  }
+}

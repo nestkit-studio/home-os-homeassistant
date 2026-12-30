@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect HomeOS",
+        "description": "Create a personal API token in HomeOS (Account → Integrations) for the home you want to control, and paste it here.",
+        "data": {
+          "url": "HomeOS API address",
+          "token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the token",
+        "description": "The token no longer works. Paste a new token for the same home.",
+        "data": {
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach HomeOS. Check the address and your connection.",
+      "invalid_auth": "The token is not valid, was revoked, or has expired.",
+      "wrong_home": "This token belongs to a different home.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This home is already connected.",
+      "reauth_successful": "The token was updated."
+    }
+  },
+  "selector": {
+    "priority": {
+      "options": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "urgent": "Urgent"
+      }
+    },
+    "kind": {
+      "options": {
+        "expense": "Expense",
+        "income": "Income"
+      }
+    }
+  },
+  "services": {
+    "create_task": {
+      "name": "Create a task",
+      "description": "Adds a task to the connected HomeOS home.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "What needs to be done."
+        },
+        "description": {
+          "name": "Description",
+          "description": "Details."
+        },
+        "due_date": {
+          "name": "Due date",
+          "description": "By when."
+        },
+        "priority": {
+          "name": "Priority",
+          "description": "Task priority."
+        },
+        "config_entry_id": {
+          "name": "Home",
+          "description": "Only needed when several homes are connected."
+        }
+      }
+    },
+    "add_expense": {
+      "name": "Add an expense or income",
+      "description": "Records a transaction in the connected home.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "What the money was for."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "A positive amount."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "Expense by default."
+        },
+        "currency": {
+          "name": "Currency",
+          "description": "Three-letter code, e.g. UAH."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Today by default."
+        },
+        "config_entry_id": {
+          "name": "Home",
+          "description": "Only needed when several homes are connected."
+        }
+      }
+    },
+    "add_shopping_item": {
+      "name": "Add a shopping item",
+      "description": "Adds an item to a shopping list.",
+      "fields": {
+        "title": {
+          "name": "Item",
+          "description": "What to buy."
+        },
+        "quantity": {
+          "name": "Quantity",
+          "description": "For example “2 l”."
+        },
+        "list_name": {
+          "name": "List name",
+          "description": "Not needed when the home has a single list."
+        },
+        "list_id": {
+          "name": "List ID",
+          "description": "Alternative to the name."
+        },
+        "config_entry_id": {
+          "name": "Home",
+          "description": "Only needed when several homes are connected."
+        }
+      }
+    },
+    "complete_maintenance": {
+      "name": "Mark maintenance as done",
+      "description": "Records that a maintenance job was performed; the next date is recalculated.",
+      "fields": {
+        "maintenance_id": {
+          "name": "Maintenance ID",
+          "description": "Shown in the attributes of its button."
+        },
+        "performed_at": {
+          "name": "Performed on",
+          "description": "Today by default."
+        },
+        "config_entry_id": {
+          "name": "Home",
+          "description": "Only needed when several homes are connected."
+        }
+      }
+    }
+  }
+}
