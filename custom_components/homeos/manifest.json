@@ -3,8 +3,8 @@
   "name": "HomeOS",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/nestkit-studio/home-os/tree/master/integrations/home-assistant",
-  "issue_tracker": "https://github.com/nestkit-studio/home-os/issues",
+  "documentation": "https://github.com/nestkit-studio/home-os-homeassistant",
+  "issue_tracker": "https://github.com/nestkit-studio/home-os-homeassistant/issues",
   "iot_class": "cloud_polling",
   "requirements": [],
   "version": "0.1.0"
